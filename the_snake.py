@@ -43,7 +43,7 @@ clock = pygame.time.Clock()
 class GameObject:
     """Базовый класс для игровых объектов."""
 
-    def __init__(self, body_color):
+    def __init__(self, body_color=None):
         """Инициализирует позицию в центре и цвет объекта."""
         self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
         self.body_color = body_color
@@ -101,7 +101,7 @@ class Snake(GameObject):
         """Обновляет позицию змейки и удаляет хвост, если нужно."""
         head_x, head_y = self.get_head_position()
         dx, dy = self.direction
-        
+
         # Вычисляем новую голову и применяем проход сквозь стены (%)
         new_head = (
             (head_x + dx * GRID_SIZE) % SCREEN_WIDTH,
@@ -163,30 +163,38 @@ def handle_keys(game_object):
 def main():
     """Основной игровой цикл."""
     pygame.init()
-    
+
     snake = Snake()
     apple = Apple()
 
     while True:
-        clock.tick(SPEED)
-        
+        # 1. Сначала обрабатываем события (чтобы тест мог вовремя выйти)
         handle_keys(snake)
         snake.update_direction()
+        
+        # 2. Движение
         snake.move()
 
+        # 3. Логика поедания яблока
         if snake.get_head_position() == apple.position:
             snake.length += 1
             apple.randomize_position()
 
+        # 4. Логика столкновения
         if snake.get_head_position() in snake.positions[1:]:
             snake.reset()
             screen.fill(BOARD_BACKGROUND_COLOR)
 
+        # 5. Отрисовка
         screen.fill(BOARD_BACKGROUND_COLOR)
         apple.draw()
         snake.draw()
         
+        # 6. Обновление экрана
         pygame.display.update()
+        
+        # 7. Ограничение FPS (В САМОМ КОНЦЕ)
+        clock.tick(SPEED)
 
 
 if __name__ == '__main__':
