@@ -168,10 +168,10 @@ def main():
     apple = Apple()
 
     while True:
-        # 1. Сначала обрабатываем события (чтобы тест мог вовремя выйти)
+        # 1. Сначала обрабатываем события
         handle_keys(snake)
         snake.update_direction()
-        
+
         # 2. Движение
         snake.move()
 
@@ -189,10 +189,10 @@ def main():
         screen.fill(BOARD_BACKGROUND_COLOR)
         apple.draw()
         snake.draw()
-        
+
         # 6. Обновление экрана
         pygame.display.update()
-        
+
         # 7. Ограничение FPS (В САМОМ КОНЦЕ)
         clock.tick(SPEED)
 
