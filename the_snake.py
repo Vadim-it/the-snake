@@ -63,16 +63,19 @@ class GameObject:
 
     def draw(self) -> None:
         """Метод отрисовки, переопределяется в дочерних классах."""
-        raise NotImplementedError
+        raise NotImplementedError("Метод должен быть переопределен")
 
 
 class Apple(GameObject):
     """Класс для представления яблока."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self, snake_positions: Optional[list[tuple[int, int]]] = None
+    ) -> None:
         """Инициализирует яблоко и задает случайную позицию."""
         super().__init__(APPLE_COLOR)
-        self.randomize_position()
+        # Передаем позиции змейки прямо в конструктор
+        self.randomize_position(snake_positions)
 
     def randomize_position(
         self, snake_positions: Optional[list[tuple[int, int]]] = None
@@ -146,7 +149,7 @@ class Snake(GameObject):
         for position in self.positions[:-1]:
             self.draw_cell(position, self.body_color)
 
-        # Отрисовка головы змейки (используем метод get_head_position)
+        # Отрисовка головы змейки
         head_pos = self.get_head_position()
         self.draw_cell(head_pos, self.body_color)
 
@@ -177,10 +180,11 @@ def main() -> None:
     pygame.init()
 
     snake = Snake()
-    apple = Apple()
+    # Передаем позиции змейки при создании яблока (исправление ревьюера)
+    apple = Apple(snake.positions)
 
     while True:
-        # ВАЖНО: clock.tick должен быть в самом начале, иначе автотесты упадут
+        # ВАЖНО: clock.tick должен быть в самом начале
         clock.tick(SPEED)
 
         # 1. Сначала обрабатываем события
@@ -190,7 +194,7 @@ def main() -> None:
         # 2. Движение
         snake.move()
 
-        # Сохраняем позицию головы один раз
+        # Сохраняем позицию головы один раз (убрали лишний мусор)
         head_pos = snake.get_head_position()
 
         # 3. Логика поедания яблока
