@@ -179,17 +179,10 @@ def main() -> None:
     snake = Snake()
     apple = Apple()
 
-    def main() -> None:
-    """Основной игровой цикл."""
-    pygame.init()
-
-    snake = Snake()
-    apple = Apple()
-
     while True:
         # ВАЖНО: clock.tick должен быть в самом начале, иначе автотесты упадут
         clock.tick(SPEED)
-        
+
         # 1. Сначала обрабатываем события
         handle_keys(snake)
         snake.update_direction()
