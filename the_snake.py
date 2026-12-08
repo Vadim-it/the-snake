@@ -63,7 +63,7 @@ class GameObject:
 
     def draw(self) -> None:
         """Метод отрисовки, переопределяется в дочерних классах."""
-        raise NotImplementedError("Метод должен быть переопределен")
+        raise NotImplementedError('Метод должен быть переопределен')
 
 
 class Apple(GameObject):
